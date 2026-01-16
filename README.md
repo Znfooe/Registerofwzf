@@ -38,14 +38,34 @@ login-register/
 
 ## 安装步骤
 
-### 1. 准备环境
+### 快速启动（推荐）
+
+1. **准备环境**:
+   - 确保 MySQL 已安装并运行
+   - 确保 Maven 已安装（默认路径: F:\apache-maven-3.9.11-bin\apache-maven-3.9.11）
+
+2. **创建数据库**:
+   - 使用 Navicat 或 MySQL 命令行执行 `init.sql` 脚本
+   - 或在 Navicat 中新建查询，复制 init.sql 内容并执行
+
+3. **配置数据库连接**:
+   - 编辑 `src/main/resources/application.properties`
+   - 修改数据库用户名和密码（默认为 root/root）
+
+4. **一键启动**:
+   - 双击运行 `start.bat` 脚本
+   - 脚本会自动检查并关闭占用8080端口的进程，然后启动项目
+
+### 手动安装
+
+#### 1. 准备环境
 
 确保已安装:
 - JDK 1.8 或更高版本
 - MySQL 8.0
 - Maven 3.9.11 (路径: F:\apache-maven-3.9.11-bin\apache-maven-3.9.11)
 
-### 2. 创建数据库
+#### 2. 创建数据库
 
 使用 Navicat 或 MySQL 命令行执行 `init.sql` 脚本:
 
@@ -58,7 +78,7 @@ mysql -u root -p < init.sql
 2. 新建查询
 3. 复制 init.sql 内容并执行
 
-### 3. 配置数据库连接
+#### 3. 配置数据库连接
 
 编辑 `src/main/resources/application.properties`，修改数据库用户名和密码:
 
@@ -67,14 +87,14 @@ spring.datasource.username=root
 spring.datasource.password=your_password
 ```
 
-### 4. 编译项目
+#### 4. 编译项目
 
 ```bash
 cd "d:\Window桌面\注册功能"
 mvn clean package
 ```
 
-### 5. 运行项目
+#### 5. 运行项目
 
 ```bash
 mvn spring-boot:run
