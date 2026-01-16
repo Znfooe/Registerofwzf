@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录/注册</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 900px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: white;
+            color: #333;
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .header p {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .tabs {
+            display: flex;
+            background: #fafafa;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            color: #999;
+            transition: all 0.3s;
+            background: #fafafa;
+            border: none;
+            outline: none;
+        }
+
+        .tab:hover {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .tab.active {
+            background: white;
+            color: #333;
+            border-bottom: 2px solid #333;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #333;
+            background: white;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #555;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.success {
+            background: #f0f9f4;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+            display: block;
+        }
+
+        .message.error {
+            background: #fef2f2;
+            color: #c62828;
+            border: 1px solid #ffcdd2;
+            display: block;
+        }
+
+        .user-list {
+            margin-top: 30px;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .user-list-header {
+            background: #fafafa;
+            padding: 15px;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .user-list-content {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .user-item {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .user-item:last-child {
+            border-bottom: none;
+        }
+
+        .user-item:nth-child(even) {
+            background: #fafafa;
+        }
+
+        .user-item span {
+            color: #666;
+        }
+
+        .user-item .label {
+            color: #999;
+            font-weight: 500;
+        }
+
+        .no-users {
+            padding: 30px;
+            text-align: center;
+            color: #999;
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .refresh-btn {
+            background: #666;
+            margin-top: 10px;
+        }
+
+        .refresh-btn:hover {
+            background: #555;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .user-item {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            .user-item span {
+                display: block;
+            }
+
+            .user-item .label {
+                display: inline-block;
+                margin-right: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>用户管理系统</h1>
+            <p>登录或注册以开始使用</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('login')">登录</button>
+            <button class="tab" onclick="switchTab('register')">注册</button>
+            <button class="tab" onclick="switchTab('view')">查看用户</button>
+        </div>
+
+        <div class="content">
+            <div id="message" class="message"></div>
+
+            <div id="login-section" class="form-section active">
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-username">用户名</label>
+                        <input type="text" id="login-username" name="username" required placeholder="请输入用户名">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">密码</label>
+                        <input type="password" id="login-password" name="password" required placeholder="请输入密码">
+                    </div>
+                    <button type="submit" class="btn">登录</button>
+                </form>
+            </div>
+
+            <div id="register-section" class="form-section">
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="reg-username">用户名</label>
+                        <input type="text" id="reg-username" name="username" required placeholder="请输入用户名">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">密码</label>
+                        <input type="password" id="reg-password" name="password" required placeholder="请输入密码">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">邮箱</label>
+                        <input type="email" id="reg-email" name="email" placeholder="请输入邮箱（可选）">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-phone">手机号</label>
+                        <input type="tel" id="reg-phone" name="phone" placeholder="请输入手机号（可选）">
+                    </div>
+                    <button type="submit" class="btn">注册</button>
+                </form>
+            </div>
+
+            <div id="view-section" class="form-section">
+                <div class="user-list">
+                    <div class="user-list-header">注册用户列表</div>
+                    <div id="userListContent" class="user-list-content">
+                        <div class="no-users">加载中...</div>
+                    </div>
+                </div>
+                <button class="btn refresh-btn" onclick="loadUsers()">刷新列表</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.tab');
+            const sections = document.querySelectorAll('.form-section');
+
+            tabs.forEach(t => t.classList.remove('active'));
+            sections.forEach(s => s.classList.remove('active'));
+
+            if (tab === 'login') {
+                tabs[0].classList.add('active');
+                document.getElementById('login-section').classList.add('active');
+            } else if (tab === 'register') {
+                tabs[1].classList.add('active');
+                document.getElementById('register-section').classList.add('active');
+            } else if (tab === 'view') {
+                tabs[2].classList.add('active');
+                document.getElementById('view-section').classList.add('active');
+                loadUsers();
+            }
+
+            hideMessage();
+        }
+
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = message;
+            messageDiv.className = 'message ' + type;
+        }
+
+        function hideMessage() {
+            const messageDiv = document.getElementById('message');
+            messageDiv.className = 'message';
+            messageDiv.style.display = 'none';
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+
+            console.log('开始登录...');
+
+            const formData = new FormData(event.target);
+            const data = {
+                username: formData.get('username'),
+                password: formData.get('password')
+            };
+
+            console.log('登录数据:', data);
+
+            try {
+                console.log('发送登录请求到 /api/login');
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                console.log('收到响应，状态码:', response.status);
+                const result = await response.json();
+                console.log('响应数据:', result);
+
+                if (result.success) {
+                    const message = '登录成功！欢迎 ' + result.user.username;
+                    console.log('登录成功:', message);
+                    alert(message);
+                    showMessage(message, 'success');
+                    event.target.reset();
+                } else {
+                    const message = '登录失败：' + result.message;
+                    console.log('登录失败:', message);
+                    alert(message);
+                    showMessage(message, 'error');
+                }
+            } catch (error) {
+                const message = '登录失败，请检查网络连接或数据库是否创建';
+                console.error('登录错误:', error);
+                alert(message);
+                showMessage(message, 'error');
+            }
+        }
+
+        async function handleRegister(event) {
+            event.preventDefault();
+
+            console.log('开始注册...');
+
+            const formData = new FormData(event.target);
+            const data = {
+                username: formData.get('username'),
+                password: formData.get('password'),
+                email: formData.get('email') || null,
+                phone: formData.get('phone') || null
+            };
+
+            console.log('注册数据:', data);
+
+            try {
+                console.log('发送注册请求到 /api/register');
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                console.log('收到响应，状态码:', response.status);
+                const result = await response.json();
+                console.log('响应数据:', result);
+
+                if (result.success) {
+                    const message = '注册成功！用户 ' + result.user.username + ' 已创建';
+                    console.log('注册成功:', message);
+                    alert(message);
+                    showMessage(message, 'success');
+                    event.target.reset();
+                } else {
+                    const message = '注册失败：' + result.message;
+                    console.log('注册失败:', message);
+                    alert(message);
+                    showMessage(message, 'error');
+                }
+            } catch (error) {
+                const message = '注册失败，请检查网络连接或数据库是否创建';
+                console.error('注册错误:', error);
+                alert(message);
+                showMessage(message, 'error');
+            }
+        }
+
+        async function loadUsers() {
+            const userListContent = document.getElementById('userListContent');
+            userListContent.innerHTML = '<div class="no-users">加载中...</div>';
+
+            try {
+                const response = await fetch('/api/users');
+                const result = await response.json();
+
+                if (result.success && result.users.length > 0) {
+                    let html = '';
+                    result.users.forEach(user => {
+                        html += `
+                            <div class="user-item">
+                                <div><span class="label">用户名:</span> ${escapeHtml(user.username)}</div>
+                                <div><span class="label">邮箱:</span> ${escapeHtml(user.email || '未填写')}</div>
+                                <div><span class="label">手机:</span> ${escapeHtml(user.phone || '未填写')}</div>
+                                <div><span class="label">注册时间:</span> ${escapeHtml(user.createTime)}</div>
+                            </div>
+                        `;
+                    });
+                    userListContent.innerHTML = html;
+                } else {
+                    userListContent.innerHTML = '<div class="no-users">暂无注册用户</div>';
+                }
+            } catch (error) {
+                userListContent.innerHTML = '<div class="no-users">加载失败，请检查网络连接</div>';
+                console.error('Error:', error);
+            }
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
